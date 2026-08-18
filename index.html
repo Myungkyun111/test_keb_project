@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seat Monitoring System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f9;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .table-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+            margin-top: 40px;
+        }
+        .table {
+            background-color: #4CAF50; /* Default: Green (Free) */
+            color: white;
+            padding: 40px 20px;
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: background-color 0.3s ease;
+        }
+        
+        /* Color classes based on the sketch */
+        .status-free { background-color: #4CAF50; } /* Green */
+        .status-warning { background-color: #FF9800; } /* Yellow/Orange */
+        .status-taken { background-color: #F44336; } /* Red */
+        
+        /* Styling for the temporary testing buttons */
+        .test-controls {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px dashed #ccc;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            cursor: pointer;
+            border: 1px solid #333;
+            border-radius: 5px;
+            background-color: #fff;
+        }
+        button:hover {
+            background-color: #eee;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Library/Cafe Seat Monitor</h1>
+    <p>Table colors will update based on sensor data.</p>
+
+    <!-- UI for the 4 tables -->
+    <div class="table-container">
+        <div id="Table 1" class="table status-free">Table 1</div>
+        <div id="Table 2" class="table status-free">Table 2</div>
+        <div id="Table 3" class="table status-free">Table 3</div>
+        <div id="Table 4" class="table status-free">Table 4</div>
+    </div>
+
+    <!-- Temporary buttons to test the functionality -->
+    <div class="test-controls">
+        <h3>Manual Testing Controls</h3>
+        <p>Click these buttons to test the color changes on Table 1.</p>
+        <button onclick="changeStatus('Table 1', 'free')">Set Table 1: Free (Green)</button>
+        <button onclick="changeStatus('Table 1', 'warning')">Set Table 1: Warning (Yellow)</button>
+        <button onclick="changeStatus('Table 1', 'taken')">Set Table 1: Taken (Red)</button>
+    </div>
+
+    <script>
+        // JavaScript function to change the status and color of a table
+        function changeStatus(tableId, status) {
+            const tableElement = document.getElementById(tableId);
+            
+            // Remove all existing color classes first
+            tableElement.classList.remove('status-free', 'status-warning', 'status-taken');
+            
+            // Add the new color class and update text based on the status
+            if (status === 'free') {
+                tableElement.classList.add('status-free');
+                tableElement.innerText = tableId + " (Free)";
+            } else if (status === 'warning') {
+                tableElement.classList.add('status-warning');
+                tableElement.innerText = tableId + " (Warning)";
+            } else if (status === 'taken') {
+                tableElement.classList.add('status-taken');
+                tableElement.innerText = tableId + " (Taken)";
+            }
+        }
+    </script>
+
+</body>
+</html>
